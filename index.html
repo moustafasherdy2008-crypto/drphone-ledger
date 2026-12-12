@@ -1,0 +1,135 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#0a0e13">
+<title>دفتر الورشة — Dr Phone</title>
+<link rel="manifest" href="./manifest.webmanifest">
+<link rel="icon" href="./assets/icon.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="./assets/icon-192.png">
+<meta name="apple-mobile-web-app-title" content="دفتر الورشة">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<link rel="stylesheet" href="./styles.css">
+</head>
+<body>
+<div class="app">
+
+  <header class="topbar">
+    <div class="brand">
+      <svg class="logo" viewBox="0 0 48 48" aria-hidden="true">
+        <rect x="2" y="2" width="44" height="44" rx="13" fill="none" stroke="currentColor" stroke-width="2.5" opacity=".55"/>
+        <rect x="15" y="9" width="18" height="30" rx="5" fill="none" stroke="currentColor" stroke-width="2.5"/>
+        <path d="M21 14h6" stroke="currentColor" stroke-width="2.5" stroke-linecap="round"/>
+        <path d="M19 27l4 4 7-8" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>
+      </svg>
+      <div class="brandText">
+        <h1>دفتر الورشة</h1>
+        <p>Dr Phone</p>
+      </div>
+    </div>
+    <div class="todayMini">
+      <span>مكسب اليوم</span>
+      <strong id="todayMini">0</strong>
+    </div>
+  </header>
+
+  <section class="stats" aria-label="الإجماليات">
+    <div class="stat"><span>اليوم</span><strong id="statToday">0</strong></div>
+    <div class="stat"><span>الأسبوع</span><strong id="statWeek">0</strong></div>
+    <div class="stat"><span>الشهر</span><strong id="statMonth">0</strong></div>
+    <div class="stat"><span>شغلانات</span><strong id="statCount">0</strong></div>
+  </section>
+
+  <section class="card chartCard">
+    <div class="chartHead">
+      <div>
+        <span class="cardLabel">آخر ١٤ يوم</span>
+        <strong id="chartTotal">0</strong>
+      </div>
+      <span class="chartHint" id="chartHint"></span>
+    </div>
+    <div class="chart" id="chart" dir="ltr"></div>
+  </section>
+
+  <section class="card formCard" id="addCard">
+    <div class="formHead">
+      <h2>شغلانة جديدة</h2>
+      <span class="formHint">اكتب، اضغط حفظ</span>
+    </div>
+    <input id="fTitle" class="input titleInput" type="text" placeholder="الجهاز أو الشغل… مثال: شاشة أيفون ١١" autocomplete="off" enterkeyhint="next">
+    <div class="two">
+      <label class="field">
+        <span>تكلفة القطعة</span>
+        <input id="fCost" class="input num" type="text" inputmode="decimal" placeholder="0" autocomplete="off">
+      </label>
+      <label class="field">
+        <span>السعر للعميل</span>
+        <input id="fPrice" class="input num" type="text" inputmode="decimal" placeholder="0" autocomplete="off">
+      </label>
+    </div>
+    <div class="dateRow">
+      <label for="fDate">التاريخ</label>
+      <input id="fDate" type="date">
+    </div>
+    <div class="profitBand" id="profitBand">
+      <span>المكسب</span>
+      <strong id="liveProfit">0</strong>
+      <em>ج.م.</em>
+    </div>
+    <button id="saveBtn" class="saveBtn" type="button">حفظ الشغلانة</button>
+  </section>
+
+  <section class="listSection">
+    <div class="listHead">
+      <h2>الشغلانات</h2>
+      <span id="listCount"></span>
+    </div>
+    <div class="searchWrap">
+      <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="7" fill="none" stroke="currentColor" stroke-width="2"/><path d="M16.5 16.5L21 21" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg>
+      <input id="search" type="search" placeholder="ابحث بالجهاز أو الشغل" autocomplete="off">
+    </div>
+    <div id="jobList" class="jobList"></div>
+    <div id="emptyState" class="empty" hidden>
+      <p>لسه مفيش شغلانات مسجّلة</p>
+      <span>أول شغلانة تكتبها فوق وتضغط حفظ</span>
+    </div>
+  </section>
+
+  <footer class="foot">كل حاجة محفوظة على جهازك — يشتغل من غير نت</footer>
+</div>
+
+<div class="sheetWrap" id="sheetWrap" hidden>
+  <div class="sheetBg" data-close="1"></div>
+  <div class="sheet" role="dialog" aria-modal="true" aria-label="تعديل الشغلانة">
+    <div class="sheetHandle"></div>
+    <h2>تعديل الشغلانة</h2>
+    <label class="field"><span>الجهاز أو الشغل</span>
+      <input id="eTitle" class="input" type="text" autocomplete="off"></label>
+    <div class="two">
+      <label class="field"><span>تكلفة القطعة</span>
+        <input id="eCost" class="input num" type="text" inputmode="decimal" autocomplete="off"></label>
+      <label class="field"><span>السعر للعميل</span>
+        <input id="ePrice" class="input num" type="text" inputmode="decimal" autocomplete="off"></label>
+    </div>
+    <div class="dateRow">
+      <label for="eDate">التاريخ</label>
+      <input id="eDate" type="date">
+    </div>
+    <div class="profitBand small" id="eProfitBand">
+      <span>المكسب</span><strong id="eProfit">0</strong><em>ج.م.</em>
+    </div>
+    <div class="sheetActions">
+      <button id="eSave" class="saveBtn" type="button">حفظ التعديل</button>
+      <button id="eDelete" class="delBtn" type="button">حذف</button>
+    </div>
+    <button class="cancelBtn" type="button" data-close="1">إلغاء</button>
+  </div>
+</div>
+
+<div class="toast" id="toast" hidden><span id="toastText"></span><button id="undoBtn" type="button">تراجع</button></div>
+
+<script src="./app.js"></script>
+</body>
+</html>
